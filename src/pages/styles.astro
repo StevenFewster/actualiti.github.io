@@ -1,0 +1,292 @@
+---
+import DefaultLayout from '../layouts/DefaultLayout.astro';
+
+const brandShades = [
+  { name: '50',  variable: '--color-brand-50',  hex: '#fff7ee' },
+  { name: '100', variable: '--color-brand-100', hex: '#ffedda' },
+  { name: '200', variable: '--color-brand-200', hex: '#ffd6ad' },
+  { name: '300', variable: '--color-brand-300', hex: '#ffb878' },
+  { name: '400', variable: '--color-brand-400', hex: '#ff9540' },
+  { name: '500', variable: '--color-brand-500', hex: '#FF7A1A' },
+  { name: '600', variable: '--color-brand-600', hex: '#e85e0a' },
+  { name: '700', variable: '--color-brand-700', hex: '#c2470a' },
+  { name: '800', variable: '--color-brand-800', hex: '#9a390f' },
+  { name: '900', variable: '--color-brand-900', hex: '#7c3010' },
+  { name: '950', variable: '--color-brand-950', hex: '#431507' },
+];
+
+const neutralShades = [
+  { name: '50',  variable: '--color-neutral-50',  hex: '#f8f8f8' },
+  { name: '100', variable: '--color-neutral-100', hex: '#f0f0f0' },
+  { name: '200', variable: '--color-neutral-200', hex: '#e4e4e4' },
+  { name: '300', variable: '--color-neutral-300', hex: '#d1d1d1' },
+  { name: '400', variable: '--color-neutral-400', hex: '#a3a3a3' },
+  { name: '500', variable: '--color-neutral-500', hex: '#737373' },
+  { name: '600', variable: '--color-neutral-600', hex: '#525252' },
+  { name: '700', variable: '--color-neutral-700', hex: '#404040' },
+  { name: '800', variable: '--color-neutral-800', hex: '#262626' },
+  { name: '900', variable: '--color-neutral-900', hex: '#171717' },
+  { name: '950', variable: '--color-neutral-950', hex: '#0a0a0a' },
+];
+
+const semanticColors = [
+  { name: 'Success', variable: '--color-success', hex: '#22c55e', textDark: false },
+  { name: 'Warning', variable: '--color-warning', hex: '#f59e0b', textDark: true  },
+  { name: 'Danger',  variable: '--color-danger',  hex: '#ef4444', textDark: false },
+  { name: 'Info',    variable: '--color-info',    hex: '#38bdf8', textDark: true  },
+];
+---
+
+<DefaultLayout title="Styles | actualiti">
+  <div class="max-w-4xl mx-auto px-6 py-10 space-y-16">
+
+    <!-- Page heading -->
+    <div>
+      <h1 class="text-4xl font-bold text-neutral-900">Style Guide</h1>
+      <p class="mt-2 text-neutral-500">A reference for the design tokens and UI elements used across the site.</p>
+    </div>
+
+    <!-- ========== LOGO ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Logo</h2>
+      <p class="text-sm text-neutral-500 mb-6">
+        Font: <span class="font-mono">Exo 2</span> — geometric, techy, warm. Two formats: white-on-orange and orange-on-white.
+      </p>
+      <div class="flex gap-6 items-center flex-wrap">
+        <!-- White on orange -->
+        <div
+          class="flex items-center justify-center rounded-xl px-10 py-8"
+          style="background: #FF7A1A;"
+        >
+          <span
+            class="text-4xl font-bold tracking-tight text-white select-none"
+            style="font-family: 'Exo 2', sans-serif;"
+          >
+            actualiti
+          </span>
+        </div>
+
+        <!-- Orange on white -->
+        <div
+          class="flex items-center justify-center rounded-xl px-10 py-8 border border-neutral-200"
+          style="background: #ffffff;"
+        >
+          <span
+            class="text-4xl font-bold tracking-tight select-none"
+            style="font-family: 'Exo 2', sans-serif; color: #FF7A1A;"
+          >
+            actualiti
+          </span>
+        </div>
+
+        <!-- Orange on page bg -->
+        <div
+          class="flex items-center justify-center rounded-xl px-10 py-8 border border-neutral-200"
+          style="background: #F5F3EF;"
+        >
+          <span
+            class="text-4xl font-bold tracking-tight select-none"
+            style="font-family: 'Exo 2', sans-serif; color: #FF7A1A;"
+          >
+            actualiti
+          </span>
+        </div>
+      </div>
+      <p class="text-xs font-mono text-neutral-400 mt-3">Brand colour: Tangerine <span class="font-semibold">#FF7A1A</span></p>
+    </section>
+
+    <!-- ========== PALETTE ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Colour Palette</h2>
+
+      <!-- Brand -->
+      <h3 class="text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-3">Brand</h3>
+      <div class="flex rounded-lg overflow-hidden mb-8 shadow-sm">
+        {brandShades.map(({ name, hex }) => (
+          <div
+            class="flex-1 flex flex-col items-center justify-end pb-2 pt-10"
+            style={`background: ${hex};`}
+          >
+            <span class={`text-xs font-mono ${parseInt(name) >= 500 ? 'text-white/70' : 'text-black/50'}`}>
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Neutral -->
+      <h3 class="text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-3">Neutral</h3>
+      <div class="flex rounded-lg overflow-hidden mb-8 shadow-sm">
+        {neutralShades.map(({ name, hex }) => (
+          <div
+            class="flex-1 flex flex-col items-center justify-end pb-2 pt-10"
+            style={`background: ${hex};`}
+          >
+            <span class={`text-xs font-mono ${parseInt(name) >= 500 ? 'text-white/70' : 'text-black/50'}`}>
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Semantic -->
+      <h3 class="text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-3">Semantic</h3>
+      <div class="grid grid-cols-4 gap-3">
+        {semanticColors.map(({ name, variable, hex, textDark }) => (
+          <div
+            class="rounded-lg p-4 flex flex-col gap-1 shadow-sm"
+            style={`background: ${hex};`}
+          >
+            <span class={`text-sm font-semibold ${textDark ? 'text-black/70' : 'text-white'}`}>{name}</span>
+            <span class={`text-xs font-mono ${textDark ? 'text-black/50' : 'text-white/70'}`}>{hex}</span>
+            <span class={`text-xs font-mono ${textDark ? 'text-black/40' : 'text-white/60'}`}>{variable}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ========== TYPOGRAPHY ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Typography</h2>
+      <p class="text-sm text-neutral-500 mb-8">
+        Headings: <span class="font-mono">Orbitron</span> (retro-futurist) &mdash;
+        H1–H3 black, H4–H5 uppercase grey. Body: <span class="font-mono">DM Sans</span>.
+      </p>
+      <div class="space-y-6">
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">H1 — Orbitron 700, text-4xl, black</span>
+          <h1 class="text-4xl">The Future of Now</h1>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">H2 — Orbitron 700, text-3xl, black</span>
+          <h2 class="text-3xl">Section Heading</h2>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">H3 — Orbitron 700, text-2xl, black</span>
+          <h3 class="text-2xl">Subsection Title</h3>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">H4 — Orbitron 600, text-sm, uppercase grey</span>
+          <h4 class="text-sm">Category Label</h4>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">H5 — Orbitron 600, text-xs, uppercase grey</span>
+          <h5 class="text-xs">Supporting Label</h5>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">Body — DM Sans 400, text-base, neutral-700</span>
+          <p class="text-base text-neutral-700 max-w-prose">
+            Body text. The quick brown fox jumps over the lazy dog. Used for paragraphs and general content throughout the site. DM Sans is clean, highly legible, and pairs comfortably alongside Orbitron.
+          </p>
+        </div>
+        <div class="border-b border-neutral-100 pb-4">
+          <span class="text-xs font-mono text-neutral-400 block mb-2">Small — DM Sans 400, text-sm, neutral-500</span>
+          <p class="text-sm text-neutral-500">Small / secondary text. Used for captions, labels, and supporting copy.</p>
+        </div>
+        <div>
+          <span class="text-xs font-mono text-neutral-400 block mb-2">Mono — font-mono, text-xs, neutral-400</span>
+          <p class="text-xs font-mono text-neutral-400">Monospace / code. Used for tokens, variables, and inline code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BUTTONS ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Buttons</h2>
+      <div class="flex flex-wrap gap-3 items-center">
+        <button class="px-5 py-2.5 rounded-md bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors">
+          Primary
+        </button>
+        <button class="px-5 py-2.5 rounded-md border border-brand-600 text-brand-600 font-medium text-sm hover:bg-brand-50 transition-colors">
+          Outlined
+        </button>
+        <button class="px-5 py-2.5 rounded-md bg-neutral-100 text-neutral-700 font-medium text-sm hover:bg-neutral-200 transition-colors">
+          Ghost
+        </button>
+        <button class="px-5 py-2.5 rounded-md bg-danger text-white font-medium text-sm hover:opacity-90 transition-opacity">
+          Destructive
+        </button>
+        <button class="px-5 py-2.5 rounded-md bg-neutral-200 text-neutral-400 font-medium text-sm cursor-not-allowed" disabled>
+          Disabled
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== BADGES ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Badges</h2>
+      <div class="flex flex-wrap gap-3 items-center">
+        <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold">Brand</span>
+        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">Success</span>
+        <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs font-semibold">Warning</span>
+        <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">Danger</span>
+        <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold">Info</span>
+        <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-600 text-xs font-semibold">Neutral</span>
+      </div>
+    </section>
+
+    <!-- ========== CARDS ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Cards</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+          <h3 class="font-semibold text-neutral-900 mb-1">Default card</h3>
+          <p class="text-sm text-neutral-500">Border + subtle shadow, white background.</p>
+        </div>
+        <div class="rounded-lg bg-brand-50 border border-brand-200 p-5">
+          <h3 class="font-semibold text-brand-800 mb-1">Tinted card</h3>
+          <p class="text-sm text-brand-600">Brand-tinted background with matching border.</p>
+        </div>
+        <div class="rounded-lg bg-neutral-900 p-5">
+          <h3 class="font-semibold text-white mb-1">Dark card</h3>
+          <p class="text-sm text-neutral-400">Dark surface with inverse text.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FORM ELEMENTS ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Form Elements</h2>
+      <div class="max-w-sm space-y-4">
+        <div class="flex flex-col gap-1">
+          <label for="text-input" class="text-sm font-medium text-neutral-700">Text input</label>
+          <input
+            id="text-input"
+            type="text"
+            placeholder="Placeholder"
+            class="rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+          />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="textarea" class="text-sm font-medium text-neutral-700">Textarea</label>
+          <textarea
+            id="textarea"
+            rows="3"
+            placeholder="Placeholder"
+            class="rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
+          ></textarea>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="select" class="text-sm font-medium text-neutral-700">Select</label>
+          <select id="select" class="rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent">
+            <option>Option A</option>
+            <option>Option B</option>
+            <option>Option C</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="ck" class="w-4 h-4 accent-brand-600" />
+          <label for="ck" class="text-sm text-neutral-700">Checkbox label</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DIVIDERS ========== -->
+    <section>
+      <h2 class="text-2xl font-semibold text-neutral-800 mb-6">Dividers</h2>
+      <hr class="border-neutral-200 mb-4" />
+      <hr class="border-brand-200" />
+    </section>
+
+  </div>
+</DefaultLayout>

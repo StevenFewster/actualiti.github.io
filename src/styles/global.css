@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — Tangerine #FF7A1A */
+  --color-brand-50:  #fff7ee;
+  --color-brand-100: #ffedda;
+  --color-brand-200: #ffd6ad;
+  --color-brand-300: #ffb878;
+  --color-brand-400: #ff9540;
+  --color-brand-500: #FF7A1A;
+  --color-brand-600: #e85e0a;
+  --color-brand-700: #c2470a;
+  --color-brand-800: #9a390f;
+  --color-brand-900: #7c3010;
+  --color-brand-950: #431507;
+
+  /* Neutral palette */
+  --color-neutral-50:  #f8f8f8;
+  --color-neutral-100: #f0f0f0;
+  --color-neutral-200: #e4e4e4;
+  --color-neutral-300: #d1d1d1;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger:  #ef4444;
+  --color-info:    #38bdf8;
+
+  /* Page background — warm light grey/stone */
+  --color-page-bg: #F5F3EF;
+
+  /* Fonts */
+  --font-sans:    'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  --font-brand:   'Exo 2', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-full: 9999px;
+}
+
+/* Base */
+body {
+  background-color: var(--color-page-bg);
+  font-family: var(--font-sans);
+}
+
+/* Heading hierarchy */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #111111;
+}
+
+h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-neutral-500);
+}

@@ -1,0 +1,67 @@
+---
+import DefaultLayout from '../layouts/DefaultLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<DefaultLayout title="Contact | actualiti">
+  <PageHero title="Contact" subtitle="Get in touch — we'd love to hear from you." />
+
+  <form class="max-w-lg space-y-6" action="#" method="POST">
+    <div class="flex flex-col gap-1.5">
+      <label for="name" class="text-sm font-medium text-neutral-700">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="Your name"
+        autocomplete="name"
+        required
+        class="rounded-md border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="email" class="text-sm font-medium text-neutral-700">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+        class="rounded-md border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="subject" class="text-sm font-medium text-neutral-700">Subject</label>
+      <input
+        id="subject"
+        name="subject"
+        type="text"
+        placeholder="What's this about?"
+        class="rounded-md border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="message" class="text-sm font-medium text-neutral-700">Message</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        placeholder="Your message…"
+        required
+        class="rounded-md border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition resize-none"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="px-6 py-2.5 rounded-md text-sm font-semibold text-white transition-opacity hover:opacity-90"
+      style="background: #FF7A1A;"
+    >
+      Send message
+    </button>
+  </form>
+</DefaultLayout>
